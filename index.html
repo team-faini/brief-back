@@ -6,7 +6,7 @@
 <title>Brief Back — the mirror test for campaign briefs</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2088%2088%22%3E%3Crect%20width%3D%2288%22%20height%3D%2288%22%20rx%3D%2220%22%20fill%3D%22%234338ca%22/%3E%3Ctext%20x%3D%2244%22%20y%3D%2258%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2240%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3EB%3C/text%3E%3Cpath%20d%3D%22M58%2022a14%2014%200%200%201%208%2012%22%20fill%3D%22none%22%20stroke%3D%22%23fbbf24%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M62%2033l4%202%202-4%22%20fill%3D%22none%22%20stroke%3D%22%23fbbf24%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f3ff;--card:#ffffff;--ink:#16132b;--mute:#6e6a85;--line:#ebe8f5;--brand:#5b4cf0;--brand-2:#ff7a59;--brand-soft:#efecff;--ok:#12a46b;--okbg:#e3f7ee;--warn:#d98a00;--warnbg:#fff4dc;--bad:#e5484d;--badbg:#ffecec;--radius:20px;--shadow:0 1px 2px rgba(22,19,43,.04),0 8px 24px rgba(22,19,43,.06)}
 *{box-sizing:border-box}
@@ -109,6 +109,17 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:10px 0 30px}
 .feat span{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.35}
 @media(max-width:620px){.features{grid-template-columns:repeat(2,1fr)}.features .feat:last-child{grid-column:span 2}}
 @media(max-width:520px){.vpc{grid-template-columns:1fr}h1{font-size:28px}.light{font-size:9px}.light .L{font-size:20px}th,td{padding:8px 5px;font-size:13px}.ring{width:104px;height:104px}.ring div{width:80px;height:80px;font-size:24px}.mirror{grid-template-columns:1fr;}.mvs{margin:0 auto;transform:rotate(90deg)}.card{padding:16px}}
+/* wordmark */
+.wm{display:inline-flex;align-items:baseline;gap:5px;line-height:1}
+.logo .wm-a,.wm-a{font-family:"Courier Prime","Courier New",Courier,monospace;font-weight:700;color:#161616;font-size:21px;letter-spacing:-.5px;background:none;-webkit-background-clip:initial;background-clip:initial}
+.logo .wm-b,.wm-b{font-family:"Caveat Brush","Marker Felt","Comic Sans MS",cursive;color:#1f3fc4;font-size:28px;display:inline-block;transform:rotate(-5deg) translateY(-3px);position:relative;background:none;-webkit-background-clip:initial;background-clip:initial}
+.bigwm{text-align:center;padding:6px 0 18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.wm.big{gap:12px}
+.wm.big .wm-a{font-size:54px;letter-spacing:-1px}
+.wm.big .wm-b{font-size:84px;transform:rotate(-6deg) translateY(-8px)}
+.wm.big .wm-b::after{content:"";position:absolute;left:-15%;right:-20%;bottom:-20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%209%20C60%204%20140%204%20196%206%22%20stroke%3D%22%231f3fc4%22%20stroke-width%3D%224.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M30%2019%20C80%2016%20130%2016%20168%2018%22%20stroke%3D%22%231f3fc4%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") no-repeat center/100% 100%;transform:rotate(5deg)}
+.tagline{font-family:"Courier Prime","Courier New",monospace;font-size:16px;color:#222;margin-top:26px;letter-spacing:.3px}
+@media(max-width:520px){.wm.big .wm-a{font-size:40px}.wm.big .wm-b{font-size:62px}.tagline{font-size:14px}}
 /* professional layer */
 :root{--brand:#4338ca;--brand-2:#0ea5e9;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand-soft:#eef2ff}
 body{background:#f8fafc;background-image:linear-gradient(180deg,#eef2ff 0,#f8fafc 420px);background-attachment:scroll}
@@ -178,7 +189,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
 </head>
 <body>
 <header>
-  <div class="logo" onclick="go('home')"><div class="mark"><svg viewBox="0 0 88 88"><rect width="88" height="88" rx="20" fill="#4338ca"/><text x="44" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#fff">B</text><path d="M58 22a14 14 0 0 1 8 12" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/><path d="M62 33l4 2 2-4" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Brief<span>Back</span></div></div>
+  <div class="logo" onclick="go('home')"><div class="mark"><svg viewBox="0 0 88 88"><rect width="88" height="88" rx="20" fill="#4338ca"/><text x="44" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#fff">B</text><path d="M58 22a14 14 0 0 1 8 12" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/><path d="M62 33l4 2 2-4" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wm"><span class="wm-a">brief</span><span class="wm-b">back</span></div></div>
   <button class="hbtn" onclick="openTheory()">Course models</button>
 </header>
 
@@ -188,7 +199,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
 <!-- HOME -->
 <section id="s-home">
   <div class="card hero">
-    <span class="eyebrow">Campaign brief alignment</span>
+    <div class="bigwm"><div class="wm big"><span class="wm-a">brief</span><span class="wm-b">back</span></div><div class="tagline">agree before you start.</div></div>
     <h1>Make sure your agency reads <em>the brief you meant.</em></h1>
     <p class="lead">Brand managers think their briefs are clear. Agencies often don't. The result is rework, missed deadlines and wasted budget. Brief Back finds every misunderstanding before work starts and turns it into one agreed, measurable brief.</p>
     <div class="mirror">
