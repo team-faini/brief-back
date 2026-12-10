@@ -30,4 +30,4 @@ The **ⓘ Theory** button (top right) explains all three in the app.
 - Or try **"Play the agency"** / **"See a finished demo result"** on one phone.
 
 ## Tech
-One static `index.html` (HTML, CSS, vanilla JavaScript). No backend, no accounts, no keys: all data travels inside the link (`#agency=` / `#result=`). Hosted on Vercel from this GitHub repository.
+One static `index.html` (HTML, CSS, vanilla JavaScript). No backend, no accounts, no keys: all data travels inside the link (`#agency=` / `#result=`). Hosted on GitHub Pages from this repository.
