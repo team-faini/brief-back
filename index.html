@@ -108,25 +108,62 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:10px 0 30px}
 .feat span{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.35}
 @media(max-width:620px){.features{grid-template-columns:repeat(2,1fr)}.features .feat:last-child{grid-column:span 2}}
 @media(max-width:520px){.vpc{grid-template-columns:1fr}h1{font-size:28px}.light{font-size:9px}.light .L{font-size:20px}th,td{padding:8px 5px;font-size:13px}.ring{width:104px;height:104px}.ring div{width:80px;height:80px;font-size:24px}.mirror{grid-template-columns:1fr;}.mvs{margin:0 auto;transform:rotate(90deg)}.card{padding:16px}}
-/* colour layer */
+/* professional layer */
+:root{--brand:#4338ca;--brand-2:#0ea5e9;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand-soft:#eef2ff}
+body{background:#f8fafc;background-image:linear-gradient(180deg,#eef2ff 0,#f8fafc 420px);background-attachment:scroll}
 .steps:empty{display:none}
-header{background:linear-gradient(90deg,rgba(91,76,240,.10),rgba(255,122,89,.10)),rgba(255,255,255,.8)}
-.card{border-top:5px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,var(--brand),#c04cf0,var(--brand-2));background-origin:border-box;background-clip:padding-box,border-box}
-#s-brand .card:nth-of-type(1),#s-agency .card:nth-of-type(1){border-top-color:#5b4cf0;background-image:none}
-#s-brand .card:nth-of-type(2),#s-agency .card:nth-of-type(2){border-top-color:#ff7a59;background-image:none}
-#s-brand .card:nth-of-type(3),#s-agency .card:nth-of-type(3){border-top-color:#12a46b;background-image:none}
-.hero{background:linear-gradient(160deg,#ffffff 0%,#f6f3ff 55%,#fff1ea 100%)!important;border-top-color:transparent}
-.mcard.brand{background:linear-gradient(135deg,#eef0ff,#e3e7ff);border-color:#cfd5ff}
-.mcard.agency{background:linear-gradient(135deg,#fff1ec,#ffe6dc);border-color:#ffd2c2}
-.feat:nth-child(1){background:linear-gradient(160deg,#f1eeff,#e4ddff);border-color:#d8cfff}
-.feat:nth-child(2){background:linear-gradient(160deg,#ffeef6,#ffdcec);border-color:#ffc9e1}
-.feat:nth-child(3){background:linear-gradient(160deg,#fff7e3,#ffecc2);border-color:#ffe2a3}
-.feat:nth-child(4){background:linear-gradient(160deg,#e9f9f1,#d3f3e3);border-color:#bfead4}
-.feat:nth-child(5){background:linear-gradient(160deg,#e8f4ff,#d4eaff);border-color:#bddcff}
-.btn.alt{background:linear-gradient(135deg,#fff3ee,#ffe3d8);color:#d9480f;border-color:#ffc9b5}
-.btn.ghost{background:linear-gradient(135deg,#eafaf2,#d9f5e7);color:#0b7a4f;border-color:#bfead4}
-.tag{background:linear-gradient(90deg,#efecff,#ffe9e1)}
-th{background:#f7f5ff}
+header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+.logo .mark{background:var(--brand);box-shadow:none;border-radius:9px}
+.logo .mark svg{width:18px;height:18px}
+.logo span{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--brand)}
+.hbtn{box-shadow:none}
+.card{border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04);border-radius:16px}
+h1{font-size:36px;letter-spacing:-1.2px}
+h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--brand)}
+.btn{background:var(--brand);box-shadow:0 1px 2px rgba(15,23,42,.1);border-radius:10px}
+.btn:hover{background:#3730a3;transform:none;box-shadow:0 4px 12px rgba(67,56,202,.25)}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid #cbd5e1}
+.btn.alt:hover{background:#f1f5f9;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--brand);border:0;text-decoration:underline;text-underline-offset:3px}
+.btn.ghost:hover{background:transparent;box-shadow:none;color:#3730a3}
+.btn.print{background:#fff;color:var(--ink);border:1px solid #cbd5e1;box-shadow:none}
+.tag{background:var(--brand-soft);color:var(--brand)}
+.step.on{background:var(--brand);box-shadow:none}
+.steps{box-shadow:none;border:1px solid var(--line);background:#fff}
+.theory{background:#f8fafc;border:1px solid var(--line);border-left:3px solid var(--brand);padding:12px 14px 12px 14px}
+.theory::before{content:"Course model";display:block;position:static;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+th{background:#f8fafc}
+.hero{background:#fff!important;padding:30px 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--brand)}
+.mcard.brand{background:#f8fafc;border-color:var(--line)}
+.mcard.agency{background:#fff7f7;border-color:#fecaca}
+.mvs{background:var(--brand);box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:12px;margin:18px 0 4px;overflow:hidden}
+.stats div{padding:12px 8px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:22px;letter-spacing:-.5px;color:var(--ink)}
+.stats span{font-size:12px;color:var(--mute)}
+.sectiontitle{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.feat{background:#fff!important;border:1px solid var(--line)!important;box-shadow:none;text-align:left;padding:16px}
+.feat .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.feat .ic svg{width:19px;height:19px}
+.feat:nth-child(1) .ic{background:#eef2ff;color:#4338ca}
+.feat:nth-child(2) .ic{background:#e0f2fe;color:#0369a1}
+.feat:nth-child(3) .ic{background:#fef3c7;color:#b45309}
+.feat:nth-child(4) .ic{background:#dcfce7;color:#15803d}
+.feat:nth-child(5) .ic{background:#fce7f3;color:#be185d}
+.feat .num{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.6px}
+.feat b{margin-top:2px;font-size:14px}
+.cost{background:#fff!important;border-left:4px solid #f59e0b!important}
+.cost .big{color:#b45309}
+.improved{border-left:4px solid var(--brand)!important}
+.delta{background:#f0fdf4;border-color:#bbf7d0}
+.lock{background:#0f172a;box-shadow:none}
+.agenda li::before{background:var(--brand)}
+.bar div{background:var(--brand)}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+@media(max-width:620px){.features{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){h1{font-size:29px}.stats b{font-size:18px}}
 .delta{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#e9f9f1,#e8f4ff);border:1px solid #bfead4;font-weight:700;margin-top:14px;font-size:18px}
 .delta .old{color:var(--bad);text-decoration:line-through}.delta .new{color:var(--ok);font-size:24px}
 .cost{background:linear-gradient(135deg,#fff7e3,#ffeede);border:1px solid #ffe2a3}
@@ -139,8 +176,8 @@ th{background:#f7f5ff}
 </head>
 <body>
 <header>
-  <div class="logo" onclick="go('home')"><div class="mark">🔁</div><div>Brief<span>Back</span></div></div>
-  <button class="hbtn" onclick="openTheory()">ⓘ Theory</button>
+  <div class="logo" onclick="go('home')"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg></div><div>Brief<span>Back</span></div></div>
+  <button class="hbtn" onclick="openTheory()">Course models</button>
 </header>
 
 <main>
@@ -149,32 +186,34 @@ th{background:#f7f5ff}
 <!-- HOME -->
 <section id="s-home">
   <div class="card hero">
-    <span class="tag">Challenge M2 · The brief nobody understood</span>
-    <h1>Do you and your agency read <em>the same brief?</em></h1>
-    <p class="lead">Brand managers think their briefs are clear. Agencies don't. Work is redone, deadlines slip and money is wasted. <b>Brief Back</b> finds every misunderstanding <i>before</i> work starts.</p>
+    <span class="eyebrow">Campaign brief alignment</span>
+    <h1>Make sure your agency reads <em>the brief you meant.</em></h1>
+    <p class="lead">Brand managers think their briefs are clear. Agencies often don't. The result is rework, missed deadlines and wasted budget. Brief Back finds every misunderstanding before work starts and turns it into one agreed, measurable brief.</p>
     <div class="mirror">
-      <div class="mcard brand"><div class="who">🏷️ Brand meant</div>
+      <div class="mcard brand"><div class="who">Brand meant</div>
         <div class="mrow"><span>Goal</span><b>Sales</b></div>
         <div class="mrow"><span>KPI</span><b>Units sold</b></div>
         <div class="mrow"><span>Channel</span><b>TikTok</b></div>
       </div>
       <div class="mvs">⇄</div>
-      <div class="mcard agency"><div class="who">🎨 Agency read</div>
-        <div class="mrow"><span>Goal</span><b class="x">Awareness ✗</b></div>
-        <div class="mrow"><span>KPI</span><b class="x">Reach ✗</b></div>
-        <div class="mrow"><span>Channel</span><b class="x">Instagram ✗</b></div>
+      <div class="mcard agency"><div class="who">Agency read</div>
+        <div class="mrow"><span>Goal</span><b class="x">Awareness</b></div>
+        <div class="mrow"><span>KPI</span><b class="x">Reach</b></div>
+        <div class="mrow"><span>Channel</span><b class="x">Instagram</b></div>
       </div>
     </div>
-    <button class="btn block" onclick="startBrand()">I'm the brand: write a brief →</button>
-    <button class="btn alt block" onclick="loadDemo('agency')">Try the demo: play the agency</button>
-    <button class="btn ghost block" onclick="loadDemo('result')">See a finished demo result</button>
+    <div class="stats"><div><b>12</b><span>brief checks</span></div><div><b>15 min</b><span>alignment call</span></div><div><b>0</b><span>accounts needed</span></div></div>
+    <button class="btn block" onclick="startBrand()">Start as the brand</button>
+    <button class="btn alt block" onclick="loadDemo('agency')">Try the demo as the agency</button>
+    <button class="btn ghost block" onclick="loadDemo('result')">View a finished example</button>
   </div>
+  <div class="sectiontitle">How it works</div>
   <div class="features">
-    <div class="feat"><div class="ic">🎯</div><b>Goals</b><span>Brief + hidden intent, live SMART check</span></div>
-    <div class="feat"><div class="ic">🪞</div><b>Read-back</b><span>Agency answers from the brief alone</span></div>
-    <div class="feat"><div class="ic">🔍</div><b>Gaps</b><span>Clarity score, canvas, 15-min agenda</span></div>
-    <div class="feat"><div class="ic">🔒</div><b>Lock</b><span>Both sides sign one brief</span></div>
-    <div class="feat"><div class="ic">📈</div><b>Control</b><span>Real result vs agreed target</span></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><span class="num">STEP 1</span><b>Goals</b><span>Brief plus hidden intent, with a live SMART check</span></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="num">STEP 2</span><b>Read-back</b><span>The agency answers from the brief alone</span></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><span class="num">STEP 3</span><b>Gaps</b><span>Clarity score, cost estimate and a 15-minute agenda</span></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><span class="num">STEP 4</span><b>Lock</b><span>Both sides sign one rewritten brief</span></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><span class="num">STEP 5</span><b>Control</b><span>Track the real result against the agreed target</span></div>
   </div>
   <p class="mute" style="text-align:center;margin-top:14px">No account needed. Nothing is stored on a server: the brief travels inside the link.</p>
 </section>
@@ -235,7 +274,7 @@ th{background:#f7f5ff}
 <section id="s-result" class="hidden"><div id="resultBody"></div></section>
 </main>
 
-<footer>Brief Back · ISM hackathon · Challenge M2 "The brief nobody understood"</footer>
+<footer><b>Brief Back</b> · Campaign brief alignment<br>Built at the ISM management hackathon · Challenge M2 "The brief nobody understood"</footer>
 
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeTheory()"><div class="sheet" id="theorySheet"></div></div>
 
@@ -458,7 +497,7 @@ function showResult(){
 
   // cost of misunderstanding
   var gapsN=cnt.mismatch+cnt.unclear+cnt.partial*0.5, rounds=Math.ceil(gapsN/3), bud=num(S.b.budget)||0;
-  if(rounds>0){ h+='<div class="card cost"><h2>💸 What this misunderstanding would cost</h2><p class="big">≈ '+rounds+' rework round'+(rounds>1?'s':'')+(bud?' · €'+fmtN(Math.round(rounds*bud*0.1)):'')+' · '+rounds+' week'+(rounds>1?'s':'')+' late</p><p class="mute">Estimate: every 3 gaps cause about one round of rework, and each round costs roughly 10% of the budget and one week. Fixing the brief now costs one 15-minute call.</p></div>'; }
+  if(rounds>0){ h+='<div class="card cost"><h2>Estimated cost of this misunderstanding</h2><p class="big">≈ '+rounds+' rework round'+(rounds>1?'s':'')+(bud?' · €'+fmtN(Math.round(rounds*bud*0.1)):'')+' · '+rounds+' week'+(rounds>1?'s':'')+' late</p><p class="mute">Estimate: every 3 gaps cause about one round of rework, and each round costs roughly 10% of the budget and one week. Fixing the brief now costs one 15-minute call.</p></div>'; }
 
   // mirror table
   h+='<div class="card"><h2>The mirror: what the brand meant vs what the agency read</h2>'+
@@ -499,7 +538,7 @@ function showResult(){
     return '<li><b>'+mins+' min</b>: '+t+'</li>';
   }).join('');
   h+='<div class="card"><h2>Your 15-minute alignment call</h2><p class="mute">Only the gaps, biggest first. Everything that matched is already agreed.</p>'+
-     (shown.length?'<ol class="agenda">'+ag+'</ol>'+(items.length>7?'<p class="mute">+'+(items.length-7)+' smaller items: settle them by message.</p>':''):'<p>No gaps. You can lock the brief right away 🎉</p>')+'</div>';
+     (shown.length?'<ol class="agenda">'+ag+'</ol>'+(items.length>7?'<p class="mute">+'+(items.length-7)+' smaller items: settle them by message.</p>':''):'<p>No gaps. You can lock the brief right away.</p>')+'</div>';
 
   // lock
   if(!S.lock){
@@ -517,13 +556,13 @@ function showResult(){
     h+='<label for="sig_b">Brand signs (name)</label><input id="sig_b" placeholder="Brand manager">'+
        '<label for="sig_a">Agency signs (name)</label><input id="sig_a" value="'+esc(S.who)+'" placeholder="Agency lead">'+
        '<label class="check"><input type="checkbox" id="sig_ok"> We discussed every gap and agree on this brief.</label>'+
-       '<button class="btn block" onclick="lockBrief()">🔒 Lock the brief</button></div>';
+       '<button class="btn block" onclick="lockBrief()">Lock the brief</button></div>';
   } else {
     var g=S.lock.agreed;
-    h+='<div class="lock" id="lockCard"><h2>🔒 Agreed brief #'+esc(S.lock.id)+'</h2><p class="mute">Signed by '+esc(S.lock.brand)+' (brand) and '+esc(S.lock.agency)+' (agency) on '+esc(S.lock.date)+'. Any later change needs a new lock.</p><table>';
+    h+='<div class="lock" id="lockCard"><h2>Agreed brief #'+esc(S.lock.id)+'</h2><p class="mute">Signed by '+esc(S.lock.brand)+' (brand) and '+esc(S.lock.agency)+' (agency) on '+esc(S.lock.date)+'. Any later change needs a new lock.</p><table>';
     FIELDS.forEach(function(f){ h+='<tr><td style="color:#b9b6c6">'+esc(f.label)+'</td><td><b>'+esc(fmt(f,g[f.id]))+'</b></td></tr>'; });
-    h+='</table><button class="btn print block" onclick="window.print()">🖨️ Print / save the agreed brief as PDF</button></div>';
-    h+='<div class="card improved"><h2>✨ Your rewritten brief</h2><div class="theory"><b>SMART goals.</b> Brief Back rewrote the brief from the agreed values, so every goal is specific, measurable and has a deadline.</div><textarea id="newBrief" readonly>'+esc(improvedBrief(g))+'</textarea><button class="btn block" onclick="copyIt(\'newBrief\')">📋 Copy the rewritten brief</button><button class="btn alt block" onclick="recheck()">🔁 Send it to the agency for a re-check</button><div id="recheckOut"></div></div>';
+    h+='</table><button class="btn print block" onclick="window.print()">Print or save as PDF</button></div>';
+    h+='<div class="card improved"><h2>Rewritten brief</h2><div class="theory"><b>SMART goals.</b> Brief Back rewrote the brief from the agreed values, so every goal is specific, measurable and has a deadline.</div><textarea id="newBrief" readonly>'+esc(improvedBrief(g))+'</textarea><button class="btn block" onclick="copyIt(\'newBrief\')">Copy the rewritten brief</button><button class="btn alt block" onclick="recheck()">Send to the agency for a re-check</button><div id="recheckOut"></div></div>';
     h+='<div class="card" id="ctrlCard"><h2>5 · Control: is the campaign on track?</h2><div class="theory"><b>Control</b> closes the planning loop: compare the real result with the goal you both signed.</div>'+
        '<label for="actual">Current value of "'+esc(g.kpi)+'"</label><input id="actual" type="number" inputmode="decimal" value="'+esc(S.actual==null?'':S.actual)+'" placeholder="e.g. 3100">'+
        '<button class="btn block" onclick="checkControl()">Check progress</button><div id="ctrlOut">'+controlHTML()+'</div></div>';
@@ -553,7 +592,7 @@ function controlHTML(){
   var prog=(t===bl)?100:Math.round((a-bl)/(t-bl)*100), p=Math.max(0,Math.min(100,prog));
   var start=new Date(S.lock.date), end=new Date(g.deadline), now=new Date();
   var exp=(end>start)?Math.max(0,Math.min(100,Math.round((now-start)/(end-start)*100))):100;
-  var st=prog>=100?['Target achieved 🎉','var(--ok)']:(prog>=exp?['On track','var(--ok)']:['Behind plan: act now','var(--bad)']);
+  var st=prog>=100?['Target achieved','var(--ok)']:(prog>=exp?['On track','var(--ok)']:['Behind plan: act now','var(--bad)']);
   return '<div class="bar"><div style="width:'+p+'%"></div></div><p><b style="color:'+st[1]+'">'+st[0]+'</b></p>'+
          '<p class="mute">'+prog+'% of the way from '+fmtN(bl)+' to '+fmtN(t)+'. Campaign time used: '+exp+'%.</p>';
 }
