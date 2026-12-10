@@ -127,6 +127,12 @@ header{background:linear-gradient(90deg,rgba(91,76,240,.10),rgba(255,122,89,.10)
 .btn.ghost{background:linear-gradient(135deg,#eafaf2,#d9f5e7);color:#0b7a4f;border-color:#bfead4}
 .tag{background:linear-gradient(90deg,#efecff,#ffe9e1)}
 th{background:#f7f5ff}
+.delta{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#e9f9f1,#e8f4ff);border:1px solid #bfead4;font-weight:700;margin-top:14px;font-size:18px}
+.delta .old{color:var(--bad);text-decoration:line-through}.delta .new{color:var(--ok);font-size:24px}
+.cost{background:linear-gradient(135deg,#fff7e3,#ffeede);border:1px solid #ffe2a3}
+.cost .big{font-size:26px;font-weight:800;color:#d9480f;letter-spacing:-.5px}
+.improved{border-top-color:#ffb020!important;background-image:none!important}
+.improved textarea{min-height:230px;font-size:14px;background:#fffdf7;border-color:#ffe2a3}
 .btn.print{background:linear-gradient(135deg,#ffb020,#ff7a59);box-shadow:0 8px 20px rgba(255,122,89,.35)}
 @media print{header,.steps,footer,.btn,.linkbox,#ctrlCard,.card{display:none!important}.lock{display:block!important;background:#fff!important;color:#000!important;box-shadow:none}.lock .mute,.lock td{color:#000!important}body{background:#fff}}
 </style>
@@ -268,7 +274,7 @@ var DEMO = {
 };
 
 var S = blank();
-function blank(){ return {v:1,name:'',brief:'',b:{},a:{},pains:[],gains:[],who:'',lock:null,actual:null}; }
+function blank(){ return {v:1,name:'',brief:'',b:{},a:{},pains:[],gains:[],who:'',lock:null,actual:null,prev:null}; }
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
@@ -447,7 +453,12 @@ function showResult(){
   // score
   h+='<div class="card"><span class="tag">'+esc(S.name)+'</span><h2 style="margin-top:10px">Brief clarity score</h2>'+
      '<div class="score"><div class="ring" style="background:'+col+';background:conic-gradient('+col+' '+sc+'%,#eee 0)"><div style="color:'+col+'">'+sc+'%</div></div>'+
-     '<div><b>'+verdict+'</b><p class="mute">'+cnt.match+' match · '+cnt.partial+' close · '+cnt.mismatch+' misread · '+cnt.unclear+' missing</p><p class="mute">Agency: '+esc(S.who||'not named')+'</p></div></div></div>';
+     '<div><b>'+verdict+'</b><p class="mute">'+cnt.match+' match · '+cnt.partial+' close · '+cnt.mismatch+' misread · '+cnt.unclear+' missing</p><p class="mute">Agency: '+esc(S.who||'not named')+'</p></div></div>'+
+     (S.prev!=null?'<div class="delta"><span>Before</span><span class="old">'+S.prev+'%</span><span>→</span><span>After rewrite</span><span class="new">'+sc+'%</span></div>':'')+'</div>';
+
+  // cost of misunderstanding
+  var gapsN=cnt.mismatch+cnt.unclear+cnt.partial*0.5, rounds=Math.ceil(gapsN/3), bud=num(S.b.budget)||0;
+  if(rounds>0){ h+='<div class="card cost"><h2>💸 What this misunderstanding would cost</h2><p class="big">≈ '+rounds+' rework round'+(rounds>1?'s':'')+(bud?' · €'+fmtN(Math.round(rounds*bud*0.1)):'')+' · '+rounds+' week'+(rounds>1?'s':'')+' late</p><p class="mute">Estimate: every 3 gaps cause about one round of rework, and each round costs roughly 10% of the budget and one week. Fixing the brief now costs one 15-minute call.</p></div>'; }
 
   // mirror table
   h+='<div class="card"><h2>The mirror: what the brand meant vs what the agency read</h2>'+
@@ -512,6 +523,7 @@ function showResult(){
     h+='<div class="lock" id="lockCard"><h2>🔒 Agreed brief #'+esc(S.lock.id)+'</h2><p class="mute">Signed by '+esc(S.lock.brand)+' (brand) and '+esc(S.lock.agency)+' (agency) on '+esc(S.lock.date)+'. Any later change needs a new lock.</p><table>';
     FIELDS.forEach(function(f){ h+='<tr><td style="color:#b9b6c6">'+esc(f.label)+'</td><td><b>'+esc(fmt(f,g[f.id]))+'</b></td></tr>'; });
     h+='</table><button class="btn print block" onclick="window.print()">🖨️ Print / save the agreed brief as PDF</button></div>';
+    h+='<div class="card improved"><h2>✨ Your rewritten brief</h2><div class="theory"><b>SMART goals.</b> Brief Back rewrote the brief from the agreed values, so every goal is specific, measurable and has a deadline.</div><textarea id="newBrief" readonly>'+esc(improvedBrief(g))+'</textarea><button class="btn block" onclick="copyIt(\'newBrief\')">📋 Copy the rewritten brief</button><button class="btn alt block" onclick="recheck()">🔁 Send it to the agency for a re-check</button><div id="recheckOut"></div></div>';
     h+='<div class="card" id="ctrlCard"><h2>5 · Control: is the campaign on track?</h2><div class="theory"><b>Control</b> closes the planning loop: compare the real result with the goal you both signed.</div>'+
        '<label for="actual">Current value of "'+esc(g.kpi)+'"</label><input id="actual" type="number" inputmode="decimal" value="'+esc(S.actual==null?'':S.actual)+'" placeholder="e.g. 3100">'+
        '<button class="btn block" onclick="checkControl()">Check progress</button><div id="ctrlOut">'+controlHTML()+'</div></div>';
@@ -544,6 +556,22 @@ function controlHTML(){
   var st=prog>=100?['Target achieved 🎉','var(--ok)']:(prog>=exp?['On track','var(--ok)']:['Behind plan: act now','var(--bad)']);
   return '<div class="bar"><div style="width:'+p+'%"></div></div><p><b style="color:'+st[1]+'">'+st[0]+'</b></p>'+
          '<p class="mute">'+prog+'% of the way from '+fmtN(bl)+' to '+fmtN(t)+'. Campaign time used: '+exp+'%.</p>';
+}
+function improvedBrief(g){
+  return 'CAMPAIGN: '+S.name+'\n\n'+
+    'GOAL: '+g.goal+'. We measure success by '+g.kpi+': from '+fmtN(num(g.baseline))+' today to '+fmtN(num(g.target))+' by '+g.deadline+'.\n\n'+
+    'AUDIENCE: '+g.age+', '+g.segment+'.\n\n'+
+    'KEY MESSAGE (only one): "'+g.message+'"\n\n'+
+    'TONE OF VOICE: '+g.tone+'.\n'+
+    'MAIN CHANNEL: '+g.channel+'.\n'+
+    'BUDGET: €'+fmtN(num(g.budget))+' in total.\n'+
+    'APPROVAL: the '+g.approver.toLowerCase()+' gives the final yes.\n\n'+
+    'Agreed and signed by '+S.lock.brand+' (brand) and '+S.lock.agency+' (agency) on '+S.lock.date+'.';
+}
+function recheck(){
+  var g=S.lock.agreed, sc=analyse().score;
+  var url=base()+'#agency='+enc({v:1,name:S.name,brief:improvedBrief(g),b:g,prev:sc});
+  $('recheckOut').innerHTML='<p class="mute" style="margin-top:12px">Send this link to the agency. They answer again from the new brief, and the result shows Before '+sc+'% → After.</p><div class="linkbox"><input id="reLink" readonly value="'+esc(url)+'"><button class="btn" onclick="copyIt(\'reLink\')">Copy</button></div><a class="btn ghost block" href="'+esc(url)+'" target="_blank">Demo: open it as the agency</a>';
 }
 function checkControl(){ S.actual=$('actual').value.trim(); setHash(); $('ctrlOut').innerHTML=controlHTML(); setStep(S.actual?4:3); }
 
